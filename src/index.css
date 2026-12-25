@@ -1,0 +1,105 @@
+@import "@fontsource/archivo/800.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #F6F3EC;
+  --fg-ink: #111111;
+  --border-hair: rgba(17, 17, 17, 0.15);
+  --fg-muted: #6B6B6B;
+  --hatch-tint: rgba(17, 17, 17, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-paper: #0F0F0F;
+    --fg-ink: #F6F3EC;
+    --border-hair: rgba(246, 243, 236, 0.2);
+    --fg-muted: #9A9A9A;
+    --hatch-tint: rgba(246, 243, 236, 0.08);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-paper: #0F0F0F;
+  --fg-ink: #F6F3EC;
+  --border-hair: rgba(246, 243, 236, 0.2);
+  --fg-muted: #9A9A9A;
+  --hatch-tint: rgba(246, 243, 236, 0.08);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-paper);
+    color: var(--fg-ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  * {
+    border-color: var(--border-hair);
+  }
+}
+
+.font-display {
+  font-family: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.label-kecil {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fg-muted);
+}
+
+.border-ink {
+  border-color: var(--fg-ink);
+}
+
+.border-hair {
+  border-color: var(--border-hair);
+}
+
+.hatch-loading {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    var(--hatch-tint) 6px,
+    var(--hatch-tint) 12px
+  );
+}
+
+.paste-box:empty::before {
+  content: attr(data-placeholder);
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+
+.checkerboard {
+  background-color: var(--bg-paper);
+  background-image:
+    linear-gradient(45deg, var(--hatch-tint) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--hatch-tint) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--hatch-tint) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--hatch-tint) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
